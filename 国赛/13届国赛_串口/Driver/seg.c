@@ -1,0 +1,60 @@
+#include "seg.h"
+
+code unsigned char Dual_Table[] =
+{
+0xc0, //0
+0xf9, //1
+0xa4, //2
+0xb0, //3
+0x99, //4
+0x92, //5
+0x82, //6
+0xf8, //7
+0x80, //8
+0x90, //9
+0xff, //无  10
+0x88, //A   11
+0x83, //b   12
+0xc6, //C   13
+0xa1, //d   14
+0x86, //E   15
+0x8e, //F   16
+~0x73, //P  17
+~0x40, //-  18
+~0x76, //H  19
+~0x38, //L  20
+};
+
+code unsigned char Wei_Table[] =
+{
+0x01, //0
+0x02, //1
+0x04, //2
+0x08, //3
+0x10, //4
+0x20, //5
+0x40, //6
+0x80  //7
+};
+
+void Seg_Disp(unsigned char Pos,unsigned char dat,unsigned char point)
+{
+    P0=0xff;
+    P2&=0x1f;
+    P2|=0xe0;
+    P2&=0x1f;
+
+    P0=Wei_Table[Pos];
+    P2&=0x1f;
+    P2|=0xc0;
+    P2&=0x1f;
+
+    P0=Dual_Table[dat];
+    if(point)
+    {
+        P0&=0x7f;
+    }
+    P2&=0x1f;
+    P2|=0xe0;
+    P2&=0x1f;
+}

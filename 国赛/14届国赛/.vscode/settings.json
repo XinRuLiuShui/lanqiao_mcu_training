@@ -1,0 +1,9 @@
+{
+   // "C_Cpp.codeAnalysis.clangTidy.fallbackConfig": "-IC:/Users/DELL/Desktop/蓝桥杯/在学校写的代码/14届省赛",
+   "clangd.fallbackFlags": [
+"-IC:/Users/DELL/Desktop/蓝桥杯/在学校写的代码/14届省赛/Driver"
+],
+// "clangd.fallbackFlags": [
+// "-I${workspaceFolder}"
+// ],
+}
